@@ -1,2 +1,1 @@
-Dynasty HQ 3.1
-Export a backup, close the app, replace index.html in your existing folder, and reopen it. Keep your logos.
+Dynasty HQ 3.2. Export a backup first. Keep index.html, saves.js, insights.js and insights.css and logos together. See README.md for migration and recovery.
