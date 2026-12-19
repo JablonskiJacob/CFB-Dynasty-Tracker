@@ -1,0 +1,18 @@
+name: Publish Dynasty HQ 3.1 and 3.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dynasty-32.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Preserve 3.1 and publish 3.2
+        run: |
+          gh release view v3.1 || gh release create v3.1 --target 93ecd7c103b92da2e952d526c2aa1b0efa688235 --title 'Dynasty HQ 3.1 Stable' --notes 'Last stable single-dynasty version before the 3.2 upgrade.' --latest=false
+          gh release view v3.2 || gh release create v3.2 --target 09fd6f932d7651b4c9bbd258d191f95071c67c60 --title 'Dynasty HQ 3.2 Stable' --notes 'Multiple dynasty saves, backup recovery, a new season dashboard, career trends, trophy room, yearbook recaps, player progression and automatic team themes.' --latest
