@@ -1,4 +1,7 @@
-const LIB='dynastyHQ_library32';
+const cloudMode=typeof location!=='undefined'&&location.origin==='https://dynasty.sensed.fyi'&&location.pathname==='/cloud/play';
+const browserKey='dynastyHQ_library32';
+const LIB=cloudMode?'dynastyHQ_cloudCache1':browserKey;
+
 const recordObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 function validateSave(x){
  const fail=msg=>{throw Error(msg)};
@@ -32,6 +35,11 @@ function openLibrary(){
   if(lib.version!==1||!lib.saves.some(a=>a.id===lib.active))throw Error('Invalid library');
   return lib;
  }
+ if(cloudMode){
+  const first=slot('New dynasty',blank());
+  first.placeholder=true;
+  return {version:1,active:first.id,saves:[first]};
+ }
  const old=localStorage.getItem(KEY);
  const first=slot('Main dynasty',old===null?blank():validateSave(JSON.parse(old)));
  first.exported=localStorage.getItem(KEY+'_backup309');
@@ -57,12 +65,14 @@ function load(){
   throw e;
  }
 }
-function commit32(next){
+function commit32(next,fromSync=false){
+ if(cloudMode&&!fromSync&&raw32!==null)markCloudChanges(library,next);
  const encoded=JSON.stringify(next);
  if(locked32)throw Error("Storage is read-only. Export your current dynasty and reload.");
  if(localStorage.getItem(LIB)!==raw32)throw Error('The save library changed in another tab. Reload before editing.');
  localStorage.setItem(LIB,encoded);
  raw32=encoded;library=next;
+ if(cloudMode&&!fromSync&&typeof queueCloud==="function")queueCloud();
 }
 function change32(update){
  try{
@@ -144,7 +154,7 @@ function restore3(index=0){
 function manage32(){
  const dlg=document.getElementById('manager32');
  const active=currentSlot();
- dlg.innerHTML='<div class="actions"><h2>Dynasty manager</h2><button onclick="this.closest(&quot;dialog&quot;).close()">Close</button></div><p class="muted">Saved in this browser. Import adds new copies. Switching discards unfinished form edits.</p><div class="actions"><button class="primary" onclick="action32(-1,0)">New dynasty</button><button onclick="exportLibrary()">Export all dynasties</button><button onclick="document.getElementById(&quot;importFile&quot;).click()">Import backup</button></div>'+
+ dlg.innerHTML='<div class="actions"><h2>Dynasty manager</h2><button onclick="this.closest(&quot;dialog&quot;).close()">Close</button></div><p class="muted">' + (cloudMode?'Cloud library. Changes sync automatically.':'Saved in this browser.') + ' Import adds new copies. Switching discards unfinished form edits.</p><div class="actions"><button class="primary" onclick="action32(-1,0)">New dynasty</button><button onclick="exportLibrary()">Export all dynasties</button><button onclick="document.getElementById(&quot;importFile&quot;).click()">Import backup</button></div>'+
  library.saves.map((a,i)=>{
   const d=a.data,y=d.seasons.find(x=>Number(x.year)===Number(d.settings.season));
   const controls=['','Open','Rename','Duplicate','Delete'].map((label,j)=>!j||((j===1||j===4)&&a===active)?'':'<button class="'+(j===4?'danger':'')+'" onclick="action32('+i+','+j+')">'+label+'</button>').join('');

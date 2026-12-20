@@ -1,0 +1,15 @@
+{
+  "name": "dynasty-hq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test-saves.cjs && node --test test-cloud.mjs"
+  },
+  "dependencies": {
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

@@ -55,3 +55,11 @@ button.trend33:hover,.cup33:hover{background-color:#ffffff0d}
 .history35 .drop302 button{text-align:left;white-space:normal}
 @media(max-width:1100px){.dashboard-nav303{grid-template-columns:repeat(4,1fr)}.history35{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.dashboard-nav303,.history35{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#cloudStatus{width:100%;white-space:normal;overflow-wrap:anywhere;margin:12px 0 4px;color:var(--accent);line-height:1.4}
+#accessChoice{box-sizing:border-box;width:min(440px,94vw);max-height:90svh;padding:clamp(20px,4vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0009}
+#accessChoice::backdrop{background:#060b14cf;backdrop-filter:blur(6px)}
+#accessChoice .choiceHead span{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800}
+#accessChoice h2{margin:8px 0 16px;line-height:1.15;font-size:27px;letter-spacing:-.04em}
+#accessChoice button{display:block;width:100%;margin-top:9px;padding:13px;white-space:normal;line-height:1.25}
+#accessChoice p,#accessChoice small{color:var(--muted);line-height:1.5;font-size:14px;margin:9px 0 18px}
+#accessChoice #syncLabel{color:var(--accent)}
