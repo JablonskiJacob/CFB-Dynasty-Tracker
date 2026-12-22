@@ -50,6 +50,15 @@ assert.equal(run("form.save({year:'2030',school:'Akron',role:'HC',conference:'SE
 assert.equal(run('db.seasons[0].school'),'Ohio State');
 run("form.save({year:'2031',school:'Akron',role:'HC',conference:'SEC'})");
 assert.equal(run('db.seasons.length'),2);
-console.log('Passed migration, export, switching, recovery, collection round trip, records, invalid input, full storage and stale tab tests.');
+// Stat entry grid: only edited cells change, and a failed save keeps the unsaved entries.
+run('document.querySelectorAll=()=>[];db.seasonPlayers[0].didNotPlay=true;persist()');
+const priorRows=data().seasonPlayers;
+run("statDrafts.set('h1',{stats:{'Rush yards':-4}});statDrafts.set('k1',{dnp:false,stats:{}})");
+full=true;run('saveStatGrid()');full=false;
+assert.equal(run('statDrafts.size'),2);assert.deepEqual(data().seasonPlayers,priorRows);
+run('saveStatGrid()');assert.equal(run('statDrafts.size'),0);
+priorRows[2].stats['Rush yards']=-4;priorRows[0].didNotPlay=false;
+assert.deepEqual(data().seasonPlayers,priorRows);
+console.log('Passed migration, export, switching, recovery, collection round trip, records, invalid input, full storage, stale tab and stat grid tests.');
 
 

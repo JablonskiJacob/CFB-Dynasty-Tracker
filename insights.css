@@ -64,6 +64,28 @@ button.trend33:hover,.cup33:hover{background-color:#ffffff0d}
 #accessChoice p,#accessChoice small{color:var(--muted);line-height:1.5;font-size:14px;margin:9px 0 18px}
 #accessChoice #syncLabel{color:var(--accent)}
 
+/* Stat entry grid */
+.grid37{max-height:65vh}
+.grid37 table{width:auto}
+.grid37 th{white-space:normal;vertical-align:bottom;min-width:84px;line-height:1.3;cursor:default;z-index:2}
+.grid37 td{padding:5px 6px}
+.grid37 th:first-child,.grid37 td:first-child{position:sticky;left:0;z-index:1;background:var(--panel2);min-width:150px;white-space:normal}
+.grid37 th:first-child{z-index:3}
+.grid37 th:nth-child(2),.grid37 td:nth-child(2){min-width:54px;text-align:center}
+.grid37 td small{display:block;color:var(--muted)}
+.grid37 input[type=number]{width:84px;padding:8px;text-align:right;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.grid37 input::-webkit-inner-spin-button{display:none}
+.grid37 input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.grid37 input.changed37{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg))}
+.grid37 .dnp37 b,.grid37 .dnp37 input[type=number]{opacity:.4}
+.grid37 tfoot td{position:sticky;bottom:0;background:var(--panel2);font-weight:750;text-align:right;padding:9px 14px;z-index:1}
+.grid37 tfoot td:first-child{text-align:left;padding-left:6px;z-index:3}
+.gridbar37{display:flex;align-items:center;gap:8px;position:sticky;bottom:0;z-index:4;padding:12px 0;background:var(--panel)}
+.gridbar37 span{margin-right:auto;color:var(--muted);font-size:13px}
+.gridbar37 button:disabled{opacity:.4;cursor:default}
+.gridall37{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.gridall37 input{width:auto}
+
 /* Phone and tablet layout */
 #menu36,.backup36{display:none}
 @media(max-width:900px){
@@ -86,6 +108,8 @@ button.trend33:hover,.cup33:hover{background-color:#ffffff0d}
  .small{min-height:38px;min-width:38px;font-size:12px;padding:7px 10px}
  .page-head h2{font-size:22px}
  .panel{scroll-margin-top:110px}
+ .grid37 th:first-child,.grid37 td:first-child{min-width:112px;max-width:112px;overflow-wrap:anywhere}
+ .grid37 th,.grid37 input[type=number]{min-width:72px;width:72px}
 }
 @media(max-width:640px){
  .dashboard-nav303,.section-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-13px;padding-inline:13px}
