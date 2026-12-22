@@ -32,7 +32,8 @@ async function readVersion(id,rev,request=cloudRequest){
  return value;
 }
 // Work on a snapshot. The caller commits only if no browser edit raced this pass.
-async function reconcileCloud(source,request=cloudRequest){
+// sent holds this tab's last upload per dynasty, so edits made mid-upload are not mistaken for another device's.
+async function reconcileCloud(source,request=cloudRequest,sent=new Map()){
  const next=structuredClone(source),remote=await request('list');
  let conflicts=0;
  const byId=new Map(remote.map(r=>[r.id,r]));
@@ -42,7 +43,9 @@ async function reconcileCloud(source,request=cloudRequest){
   if((a.rev||0)===(r?.rev||0))continue;
   if(!r||r.rev<(a.rev||0))throw Error('Cloud history changed. Export a backup before continuing.');
   const incoming=r.deleted?null:await readVersion(r.id,r.rev,request);
-  if(a.dirty&&JSON.stringify(incoming)!==JSON.stringify(saveValue(a))){
+  if(a.dirty&&incoming&&JSON.stringify(incoming)===sent.get(a.id)){
+   a.rev=r.rev;
+  }else if(a.dirty&&JSON.stringify(incoming)!==JSON.stringify(saveValue(a))){
    // Keep the local edit under its own identity. Never overwrite the remote winner.
    a.id=a.edit||crypto.randomUUID();
    a.name=uniqueName(a.name+' (conflict copy)',next.saves);
@@ -58,8 +61,8 @@ async function reconcileCloud(source,request=cloudRequest){
  for(const a of next.removed||[]){
   const r=byId.get(a.id);
   if(!r||r.deleted)continue;
-  if(r.rev!==a.rev){conflicts++;continue}
-  await request('save?id='+a.id,{base:a.rev,value:null});
+  if(r.rev!==a.rev&&(!sent.has(a.id)||JSON.stringify(await readVersion(a.id,r.rev,request))!==sent.get(a.id))){conflicts++;continue}
+  await request('save?id='+a.id,{base:r.rev,value:null});
   r.deleted=true;
  }
  next.removed=[];
@@ -72,6 +75,7 @@ async function reconcileCloud(source,request=cloudRequest){
  if(!next.saves.length)throw Error('No cloud careers found. Keep your browser backup.');
  if(!next.saves.some(a=>a.id===next.active))next.active=next.saves[0].id;
  for(const a of next.saves.filter(x=>x.dirty)){
+  sent.set(a.id,JSON.stringify(saveValue(a)));
   const result=await request('save?id='+a.id,{base:a.rev||0,value:saveValue(a)});
   a.rev=result.rev;
   delete a.dirty;delete a.edit;
@@ -81,6 +85,7 @@ async function reconcileCloud(source,request=cloudRequest){
 
 const modeKey='dynastyHQ_mode4',choice=document.getElementById('accessChoice');
 const syncButton=document.getElementById('cloudStatus');
+const uploads=new Map();
 let syncTimer,syncRunning=false,syncMessage='',initialSync=true;
 function statusCloud(text){
  syncMessage=text;
@@ -102,7 +107,7 @@ async function syncCloud(force=false){
  statusCloud('Syncing…');
  const start=raw32;
  try{
-  const {next,conflicts}=await reconcileCloud(library);
+  const {next,conflicts}=await reconcileCloud(library,cloudRequest,uploads);
   if(start!==raw32){queueCloud();return}
   const active=next.saves.find(a=>a.id===next.active);
   const changed=library.active!==next.active||JSON.stringify(saveValue(active))!==JSON.stringify(saveValue(currentSlot()));

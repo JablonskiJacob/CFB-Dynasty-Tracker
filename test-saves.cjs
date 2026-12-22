@@ -34,6 +34,22 @@ full=true;assert.equal(run('db.games=[];persist()'),false);full=false;
 assert.equal(storage.get(lib),prior);assert.deepEqual(data(),sample);
 const other=boot();run('db.settings.coach="other";persist()');assert.equal(other('persist()'),false);
 assert.equal(JSON.parse(storage.get(lib)).saves[1].data.settings.coach,'other');
+// Regressions use a synthetic career. modal() is replaced so each form's save callback runs directly.
+storage.clear();run=boot();
+run(`statsMode='all';statsGroup='Kicking';db.seasons=[{id:'s1',year:2030,school:'Ohio State',role:'OC',conference:'Big Ten'}];
+db.players=[{id:'k',name:'Kicker',pos:'K'},{id:'h',name:'Mover',pos:'QB'}];
+db.seasonPlayers=[{id:'k1',playerId:'k',season:2030,stats:{'Longest FG':50,'FG made':10}},{id:'k2',playerId:'k',season:2031,stats:{'Longest FG':47,'FG made':12}},{id:'h1',playerId:'h',season:2030,stats:{'Rush yards':90,'Receiving yards':321}}];
+modal=(title,fields,save)=>{globalThis.form={fields,save}};`);
+assert.match(run('statsPage()'),/<td>22<\/td><td>50<\/td>/);
+run("editSeasonPlayer('h1');form.save({classYear:'Junior',participation:'Played',notes:'','stat_Rush yards':'95','stat_Receiving yards':'321'})");
+assert.equal(run("db.seasonPlayers[2].stats['Receiving yards']"),321);
+assert.equal(run("db.seasonPlayers[2].stats['Rush yards']"),95);
+run('createSeason()');assert.match(run('form.fields'),/name="year" type="number" value="2031"/);
+run('confirm=()=>false');
+assert.equal(run("form.save({year:'2030',school:'Akron',role:'HC',conference:'SEC'})"),false);
+assert.equal(run('db.seasons[0].school'),'Ohio State');
+run("form.save({year:'2031',school:'Akron',role:'HC',conference:'SEC'})");
+assert.equal(run('db.seasons.length'),2);
 console.log('Passed migration, export, switching, recovery, collection round trip, records, invalid input, full storage and stale tab tests.');
 
 

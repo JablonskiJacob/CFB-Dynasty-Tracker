@@ -80,3 +80,30 @@ test('two devices, retry, concurrent edits, history and deletion',async()=>{
  assert.equal(final.saves.length,1);
  assert.equal((await sync(both)).next.saves.length,1);
 });
+
+test('edits or deletion made during an upload are not treated as another device',async()=>{
+ const db=await dbMock(),request=client(db),sent=new Map(),a=entry();
+ const sync=lib=>protocol.reconcileCloud(lib,request,sent);
+ const first=(await sync(edit({saves:[a],active:a.id},'One'))).next;
+ // The upload succeeds, but the browser discards that pass because a newer edit exists.
+ const uploading=edit(first,'Two');
+ const newer=edit(uploading,'Three');
+ await sync(uploading);
+ const result=await sync(newer);
+ assert.equal(result.conflicts,0);
+ assert.equal(result.next.saves.length,1);
+ assert.equal(result.next.saves[0].data.settings.coach,'Three');
+ assert.equal(result.next.saves[0].rev,3);
+ // A real edit from another device must still be kept separately.
+ await protocol.reconcileCloud(edit(result.next,'Phone'),request);
+ const real=await sync(edit(result.next,'PC'));
+ assert.equal(real.conflicts,1);
+ assert.equal(real.next.saves.length,2);
+ const b=entry(),both=(await sync(edit({saves:[b],active:b.id},'B'))).next;
+ const mid=structuredClone(both);mid.saves.find(s=>s.id===b.id).data.settings.coach='B2';protocol.markCloudChanges(both,mid);
+ await sync(mid);
+ const gone=structuredClone(mid);gone.saves=gone.saves.filter(s=>s.id!==b.id);gone.active=gone.saves[0].id;protocol.markCloudChanges(mid,gone);
+ const deleted=await sync(gone);
+ assert.equal(deleted.conflicts,0);
+ assert.ok(!deleted.next.saves.some(s=>s.id===b.id));
+});
