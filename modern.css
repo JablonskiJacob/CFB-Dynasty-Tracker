@@ -77,7 +77,8 @@ td button.ghost[data-team]{border:0;padding:0}
 .heroName4 h2{font-size:clamp(40px,5.6vw,88px);font-stretch:66%;font-weight:850;margin:0;line-height:.92}
 .heroRecord4{font-size:clamp(104px,15vw,232px);font-stretch:62%;font-weight:900;line-height:.8;margin:14px 0 4px -.03em;font-variant-numeric:lining-nums}
 .game4+.game4{margin-top:14px}
-.game4 p{margin:0 0 6px;font-weight:600;font-size:14px}
+.game4 p{margin:0;padding:9px 14px 8px;background:#24272c;color:#f5f5f3;border-radius:6px 6px 0 0;font-weight:600;font-size:14px}
+.game4 .bug4{border-radius:0 0 6px 6px}
 .game4>button{margin-top:8px;width:100%}
 .bug4{background:#0d0e10;color:#f5f5f3;border-radius:6px;overflow:hidden}
 .bugLine4{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;color:#a9aeb6}
@@ -99,22 +100,46 @@ td button.ghost[data-team]{border:0;padding:0}
 .dashboard-nav303 button:hover{color:var(--text)}
 .dashboard-nav303 button[aria-current=true]{color:var(--text);border-bottom-color:var(--accent)}
 
-/* Margin strip */
+/* Season games: team tiles, the drive, games to remember */
+.strip4{margin-bottom:34px}
 .strip4 h3,.panel h3{font-size:24px;margin:0}
-.ribbon4{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(70px,1fr);overflow-x:auto;scrollbar-width:none;margin:14px 0 30px;background:linear-gradient(var(--line),var(--line)) 0 var(--up)/100% 1px no-repeat}
-.ribbon4::-webkit-scrollbar{display:none}
-.cell4{display:grid;grid-template-rows:var(--up) var(--down) auto auto;justify-items:center;gap:0;background:none;padding:0 5px 10px;border-radius:0;min-width:0}
-.cell4:hover{background:#ffffff0c}
-.up4,.down4{width:100%;height:100%;display:flex;flex-direction:column;align-items:center}
-.up4{justify-content:flex-end}
-.up4 i,.down4 i{display:block;width:100%;max-width:58px;flex:none;background:var(--accent)}
-.down4 i{background:#dcdcd7}
-.cell4 em{font-style:normal;font-weight:800;font-stretch:75%;font-size:17px;line-height:22px;flex:none}
-.cell4.T i{background:var(--muted)}
-.cell4>b{font-size:13px;font-stretch:85%;margin-top:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cell4.todo{color:var(--muted)}
-.cell4.todo .team-mark{opacity:.6}
-@media(prefers-reduced-motion:no-preference){.grow4 .up4 i{animation:rise4 .5s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:bottom}.grow4 .down4 i{animation:rise4 .5s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:top}@keyframes rise4{from{transform:scaleY(0)}}}
+.strip4 h3{margin-bottom:14px}
+.tiles4{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+.tile4{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center;text-align:left;padding:10px 11px 9px;border-radius:8px;background:var(--panel);color:var(--text)}
+.tile4:hover{filter:brightness(1.12)}
+.tile4 small{grid-column:1/-1;font-size:13px;font-weight:500;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile4 .team-mark{width:36px;height:36px}
+.tile4>span:not(.team-mark){font-stretch:80%;font-weight:700;font-size:15px;line-height:1.1}
+.tile4 b{grid-column:1/-1;font-size:25px;font-stretch:70%;font-weight:850;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.tile4.L,.tile4.todo{color:var(--muted)}
+.tile4.todo{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.driveWrap4{overflow-x:auto;scrollbar-width:none}
+.drive4{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;height:264px;min-width:900px;border-radius:8px;overflow:hidden;border:3px solid #fff}
+.zone4{writing-mode:vertical-rl;rotate:180deg;display:grid;place-items:center;background:var(--school);color:var(--onSchool,#fff);font-size:24px;font-weight:850;font-stretch:75%;border-inline:0;letter-spacing:.02em}
+.field4{position:relative;border-inline:3px solid #fff;background:repeating-linear-gradient(90deg,#ffffff70 0 2px,transparent 2px 10%),repeating-linear-gradient(90deg,#2c6b3f 0 10%,#275f38 10% 20%)}
+.field4 svg{position:absolute;inset:0;width:100%;height:100%}
+.spot4{position:absolute;translate:-50% -20px;display:grid;justify-items:center;gap:5px;background:none!important;padding:0}
+.spot4 .team-mark{width:40px;height:40px;border-radius:50%;padding:6px;box-shadow:0 0 0 3px #fff}
+.spot4.L .team-mark{box-shadow:0 0 0 3px #17191c}
+.spot4.todo .team-mark{box-shadow:none;opacity:.7}
+.spot4 b{font-size:13px;font-stretch:80%;background:#12301cd9;color:#fff;border-radius:4px;padding:1px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.moments4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.moments4>button{background:var(--panel);border-radius:8px;padding:16px;text-align:left;display:grid;gap:10px}
+.moments4>button:hover{background:var(--panel2)}
+.moments4 strong{font-size:20px;font-stretch:75%;font-weight:800;line-height:1.1}
+.moments4 small{color:var(--muted);font-size:13px;font-weight:500}
+
+/* Banner artwork */
+.art4{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;padding:0!important}
+.art4 svg{position:absolute;inset:0;width:100%;height:100%}
+[data-art=stripes] .art4{background:linear-gradient(112deg,transparent 57%,#0000001f 57% 63%,transparent 63% 65%,var(--trim) 65% 69%,transparent 69% 71%,#0000002e 71%)}
+[data-art=stripes] .art4:after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#0000 0,#0000 38%,#0002 40%) 0 0/9px 9px;mask:linear-gradient(112deg,transparent 71%,#000 71%)}
+[data-art=stadium]{background:linear-gradient(color-mix(in oklab,var(--school) 22%,#04060a),color-mix(in oklab,var(--school) 62%,#04060a))!important}
+[data-art=stadium] .ghost4{display:none}
+.hero4[data-art=stadium] button,.hero4[data-art=stadium] select,.page-head[data-art=stadium] button,.page-head[data-art=stadium] select{color:#0b0d10!important}
+/* Quieter behind the school name and record */
+[data-art=field] .art4,[data-art=stadium] .art4{mask:linear-gradient(90deg,#0006,#0007 38%,#000 66%)}
+[data-art=field] .ghost4 .team-mark{opacity:.2}
 
 /* Numbers */
 .season-record-summary{background:none;border:0;border-radius:0;padding:0;margin:0 0 34px}
@@ -255,7 +280,12 @@ td:last-child:has(.small){text-align:right;padding-right:0}
  .slim4 .heroName4 h2,.slim4 .heroRecord4{font-size:36px}
  .ghost4{right:-90px;top:42%}
  .page-head .ghost4 .team-mark,.slim4 .ghost4 .team-mark{width:240px;height:240px}
- .ribbon4{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
+ .tower4{display:none}
+ .tiles4{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .tile4{padding:8px 9px;grid-template-columns:1fr;gap:5px}
+ .tile4 small{margin:0}
+ .tile4 b{margin-top:2px;font-size:21px}
+ .driveWrap4{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
  .content>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  [data-page=career] .content>.stats .stat:first-child{grid-column:1/-1;grid-row:auto}
  [data-page=career] .content>.stats .stat:first-child .num{font-size:33vw}
