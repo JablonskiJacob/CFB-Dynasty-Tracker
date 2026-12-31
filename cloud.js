@@ -134,7 +134,7 @@ function chooseMode(mode){
  else choice.close();
 }
 function showChoice(title,body){
- choice.innerHTML='<div class="choiceHead"><span>DYNASTY HQ</span><h2 id="accessTitle">'+title+'</h2></div>'+body;
+ choice.innerHTML='<div class="choiceHead"><span>CFB DYNASTY TRACKER</span><h2 id="accessTitle">'+title+'</h2></div>'+body;
  if(!choice.open)choice.showModal();
 }
 function saveOptions(){

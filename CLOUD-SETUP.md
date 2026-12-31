@@ -1,4 +1,4 @@
-# Private sync for Dynasty HQ
+# Private sync for CFB Dynasty Tracker
 
 Keep GitHub Pages and the public home page usable without login. Only the existing Cloudflare Worker at dynasty.sensed.fyi runs the private API.
 
