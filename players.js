@@ -106,7 +106,7 @@ const stars4={
  "Stanford":["stanford", "Davis Warren", "full4"],
  "Syracuse":["syracuse", "Steve Angeli", "cut4"],
  "TCU":["tcu", "Max Duggan", "cut4"],
- "Temple":["temple", "Shaun Bradley", "full4"],
+ "Temple":["temple", "Shaun Bradley", "cut4"],
  "Tennessee":["tennessee", "Jalin Hyatt", "full4"],
  "Texas":["texas", "Arch Manning", "full4"],
  "Texas A&M":["texas-am", "Marcel Reed", "cut4"],
