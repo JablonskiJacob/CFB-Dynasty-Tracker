@@ -100,10 +100,9 @@ td button.ghost[data-team]{border:0;padding:0}
 .dashboard-nav303 button:hover{color:var(--text)}
 .dashboard-nav303 button[aria-current=true]{color:var(--text);border-bottom-color:var(--accent)}
 
-/* Under the tabs: front page, jerseys, goals, win pace */
-.strip4,.front4{margin-bottom:38px}
-.strip4 h3,.panel h3,.news4 h3{font-size:24px;margin:0}
-.strip4>h3{margin-bottom:14px}
+/* Front page */
+.front4{margin-bottom:38px}
+.panel h3,.news4 h3{font-size:24px;margin:0}
 .front4{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px}
 .story4,.news4 button{background:none!important;padding:0;text-align:left;border-radius:0}
 .story4{display:grid;gap:12px;align-content:start;font-weight:400}
@@ -119,66 +118,17 @@ td button.ghost[data-team]{border:0;padding:0}
 .news4 h3+button{border-top:0}
 .news4 small{color:var(--accent);font-size:13px;font-weight:600}
 .news4 strong{font-size:18px;font-stretch:88%;line-height:1.2}
-.jerseys4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.jersey4{background:var(--panel);border-radius:8px;padding:16px 16px 18px;text-align:left;display:grid;align-content:start}
-.jersey4 svg{width:100%;max-height:210px;margin-bottom:-4px;mask:linear-gradient(#000 84%,transparent)}
-.jersey4>span{display:grid;position:relative}
-.jersey4 strong{font-size:21px;font-stretch:78%;font-weight:800;line-height:1.1}
-.jersey4 small{color:var(--muted);font-size:13px;font-weight:500}
-.jersey4 b{font-size:46px;font-stretch:66%;font-weight:850;line-height:1;margin-top:10px}
-.jersey4 em{font-style:normal;color:var(--gold);font-size:13.5px;font-weight:600;margin-top:8px}
-.goalHead4{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
-.goalHead4 p{margin:0;color:var(--muted)}
-.goals4{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.goal4{display:grid;justify-items:center;text-align:center;align-content:start;padding:20px 8px 18px;border-radius:8px;background:var(--panel)}
-.goal4 svg{width:66px;margin-bottom:12px;fill:none;stroke:#ffffff40;stroke-width:2.5}
-.goal4 strong{font-size:17px;font-stretch:80%;line-height:1.15}
-.goal4 small{font-size:13px;color:var(--muted);margin-top:3px}
-.goal4 .tick4{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.goal4.met4{background:var(--school);color:var(--goalInk)}
-.goal4.met4 small{color:inherit}
-.goal4.met4 svg path:first-child{fill:var(--goalInk);stroke:none}
-.goal4.met4 .tick4{stroke:var(--school)}
-.goal4.miss4 strong{color:var(--muted)}
-.pace4{width:100%;display:block;overflow:visible}
-.pace4 path{fill:none}
-.pace4 .was4{stroke:#8d939c;stroke-width:2;opacity:.55}
-.pace4 .now4{stroke:var(--accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
-.pace4 .dot4{fill:var(--accent)}
-.pace4 text{fill:var(--muted);font-size:14px;white-space:pre;font-variant-numeric:tabular-nums}
-.pace4 .axis4{font-size:13px}
-.pace4 .tag4,.pace4 .nowTag4{cursor:pointer}
-.pace4 .tag4:hover{fill:var(--text)}
-.pace4 .nowTag4{fill:var(--accent);font-weight:800;font-size:16px}
-
-/* Header styles with a real player */
-.art4{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none;padding:0!important}
-.art4 svg{position:absolute;inset:0;width:100%;height:100%}
+/* Header: cut-out player over a block of the school's second color */
+.art4{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none;padding:0!important;background:repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
+.hasStar4 .art4{background:linear-gradient(100deg,transparent 45%,var(--trim) 45% 70%,transparent 70%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
 .ghost4{z-index:-2}
-.heroTop4 small{display:block;font-size:13px;font-weight:500;opacity:.85}
-.star4{position:absolute;z-index:-1;pointer-events:none;bottom:0;left:36%;height:94%;aspect-ratio:1.05}
-.star4>*{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;width:auto;max-width:none}
-.star4 i{width:160%;background:var(--paint);mask:var(--cut) bottom/contain no-repeat}
-.slim4 .star4{left:46%;height:150%;bottom:auto;top:8px}
 .hasStar4 .ghost4{display:none}
-
-[data-art=night]{background:linear-gradient(color-mix(in oklab,var(--school) 26%,#04060a),color-mix(in oklab,var(--school) 66%,#04060a))!important}
-[data-art=night] .art4{mask:linear-gradient(90deg,#0006,#0007 30%,#000 60%)}
-[data-art=night] .face4{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--school),#fff 45%)) contrast(1.06)}
-.hero4[data-art=night] button,.hero4[data-art=night] select,.page-head[data-art=night] button,.page-head[data-art=night] select{color:#0b0d10!important}
-
-[data-art=poster] .art4{background:radial-gradient(circle at 54% 46%,#fff6 0,#fff0 34%),repeating-conic-gradient(from 0deg at 54% 62%,#0000 0 6deg,#00000017 6deg 12deg)}
-[data-art=poster] .star4{isolation:isolate}
-[data-art=poster] .tint4{--paint:var(--school);mix-blend-mode:color;opacity:.9}
-
-[data-art=sticker] .art4{background:linear-gradient(100deg,transparent 43%,var(--trim) 43% 63%,transparent 63%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
-.page-head[data-art=sticker] .art4{background:repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
-[data-art=sticker] .face4{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(9px 7px 0 #0006)}
-
-[data-art=comic] .art4{background:radial-gradient(circle,#0003 32%,#0000 35%) 0 0/16px 16px;mask:linear-gradient(90deg,transparent 22%,#000)}
-[data-art=comic] .paper4{--paint:color-mix(in srgb,var(--school) 30%,#fff)}
-[data-art=comic] .echo4{--paint:var(--trim);margin-left:15%}
-[data-art=comic] .two4{--paint:color-mix(in srgb,var(--school) 55%,#000);margin-left:-15%}
+.heroTop4 small{display:block;font-size:13px;font-weight:500;opacity:.85}
+.star4{position:absolute;z-index:-1;pointer-events:none;left:58.5%;translate:-50% 0;top:10px;height:118%}
+.star4 img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(9px 7px 0 #0006)}
+.star4.full4{height:calc(100% - 22px)}
+.slim4 .star4{height:220%;left:61%}
+.slim4 .star4.full4{height:180%}
 
 /* Numbers */
 .season-record-summary{background:none;border:0;border-radius:0;padding:0;margin:0 0 34px}
@@ -319,16 +269,19 @@ td:last-child:has(.small){text-align:right;padding-right:0}
  .slim4 .heroName4 h2,.slim4 .heroRecord4{font-size:36px}
  .ghost4{right:-90px;top:42%}
  .page-head .ghost4 .team-mark,.slim4 .ghost4 .team-mark{width:240px;height:240px}
- .tower4{display:none}
  .front4{grid-template-columns:minmax(0,1fr);gap:26px}
- .goals4{grid-template-columns:repeat(2,minmax(0,1fr))}
- .jerseys4{grid-auto-flow:column;grid-auto-columns:72vw;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding:var(--gut);scrollbar-width:none}
- .jersey4{scroll-snap-align:start}
  .heroName4{position:relative}
- .star4{left:auto;right:-72px;bottom:-18px;height:186px}
- [data-art=sticker] .art4{background:linear-gradient(100deg,transparent 74%,var(--trim) 74%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
- .hero4:not(.slim4) .heroMain4{min-height:0}
- .slim4 .star4{left:auto;right:-40px;height:150px;top:auto;bottom:-46px}
+ .hasStar4 .heroTop4 p{max-width:62%}
+ .hasStar4:not(.slim4) .heroName4{min-height:276px;display:flex;flex-direction:column;justify-content:space-between}
+ .hasStar4:not(.slim4) .heroName4 h2{max-width:64%;font-size:11.4vw}
+ .hasStar4:not(.slim4) .heroRecord4{font-size:26vw}
+ .hasStar4 .art4{background:linear-gradient(100deg,transparent 61%,var(--trim) 61%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
+ .star4,.star4.full4{left:auto;right:-34px;top:auto;translate:none;bottom:-18px;height:236px}
+ .star4.full4{right:-14px}
+ .slim4 .star4{display:none}
+ .slim4.hasStar4 .art4{background:repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
+ .slim4.hasStar4 .heroTop4 p{max-width:none}
+ .slim4 .heroTop4 small{display:none}
  .slim4 .heroName4{position:static}
  .content>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  [data-page=career] .content>.stats .stat:first-child{grid-column:1/-1;grid-row:auto}
@@ -353,3 +306,4 @@ td:last-child:has(.small){text-align:right;padding-right:0}
  .sched4 td:last-child{grid-column:3/-1;grid-row:2}
  .sched4 td:last-child .small{padding:4px 12px}
 }
+@media(min-width:701px){.slim4.hasStar4 .art4{background:linear-gradient(100deg,transparent 52%,var(--trim) 52% 72%,transparent 72%),repeating-linear-gradient(100deg,#0000 0 38px,#00000012 38px 76px)}}

@@ -39,9 +39,6 @@ function hero4(s){
  <div class="heroGames4">${lastBox}${nextBox||(last?'':'<div class="game4"><p>No games yet</p><button onclick="newGame()">Add game</button></div>')}</div></div></div>`;
 }
 
-/* What sits under the tabs on Overview, and which header style is on. */
-let stripPick4='front',bannerPick4='night';
-
 /* Lead story from the latest game, with the season's other news beside it. */
 function front4(games,s,root){
  const done=games.filter(played),last=done.at(-1);
@@ -65,57 +62,6 @@ function front4(games,s,root){
  return `<section class="front4"><button class="story4" onclick="newGame('${esc(last.id)}')"><span class="versus4" style="--foe:${foeColor}">${logoMark(s.school)}<b class="${last.result==='W'?'won4':''}">${num(last.ptsFor)}</b><b class="${last.result==='L'?'won4':''}">${num(last.ptsAgainst)}</b>${logoMark(last.opponent)}</span><strong>${esc(s.school)} ${verb} ${esc(foe)}${where?` in the ${esc(where)}`:''}</strong><span>${over?`The season ends at ${rec}.`:`The record moves to ${rec}.`} ${num(last.ptsFor)} points scored, ${num(last.ptsAgainst)} allowed${nice4(last.date)?' on '+nice4(last.date):''}.</span></button><div class="news4"><h3>Around the program</h3>${items.slice(0,5).map(([k,t,tab])=>`<button onclick="openTab4('${esc(tab)}')"><small>${k}</small><strong>${esc(t)}</strong></button>`).join('')||'<p class="muted">Awards, records and big wins show up here.</p>'}</div></section>`;
 }
 
-/* Your stars as jersey backs in the school's colors. */
-function jerseys4(games,s){
- const rows=db.seasonPlayers.filter(sp=>+sp.season===currentSeason()&&!sp.didNotPlay),used=new Set();
- const pair=colors34[s.school]||['#4a4f57','#ffffff'],lum=h=>h.slice(1).match(/../g).reduce((t,x,i)=>t+parseInt(x,16)*[.3,.59,.11][i],0);
- const ink=Math.abs(lum(pair[0])-lum(pair[1]))>70?pair[1]:contrast(pair[0])==='#ffffff'?'#ffffff':'#0b0d10';
- const cards=[['Passing yards','Passing TDs','TD'],['Rush yards','Rush TDs','TD'],['Receiving yards','Receiving TDs','TD'],['Tackles','Sacks','sacks'],['Sacks','TFL','TFL'],['Interceptions caught','Tackles','tackles']].map(([k,k2,u])=>{
-  const top=rows.filter(r=>!used.has(r.playerId)).sort((a,b)=>statVal(b,k)-statVal(a,k))[0];
-  if(!top||!statVal(top,k))return '';
-  used.add(top.playerId);
-  const p=db.players.find(p=>p.id===top.playerId)||{},last=String(p.name||'').replace(/ (jr\.?|sr\.?|i{2,3}|iv)$/i,'').split(' ').slice(1).join(' ').toUpperCase()||String(p.name||'').toUpperCase();
-  const won=db.accolades.filter(a=>a.playerId===p.id&&+a.year===currentSeason()&&a.type!=='Drafted').map(a=>a.type==='Awards'?a.award:a.type.replace('All ','All-'));
-  return `<button class="jersey4" onclick="playerProfile('${esc(p.id)}')"><svg viewBox="0 0 220 210" aria-hidden="true"><path d="M78 12Q110 30 142 12L176 26 214 84 180 106 168 88V210H52V88L40 106 6 84 44 26Z" fill="${pair[0]}"/><path d="M168 88V210H140Q158 140 150 20L176 26 214 84 180 106Z" fill="#0002"/><path d="M13 88 35 102 41 93 19 78ZM207 88 185 102 179 93 201 78Z" fill="${ink}"/><path d="M78 12Q110 30 142 12L146 14Q110 42 74 14Z" fill="${ink}"/><text x="110" y="66" text-anchor="middle" font-size="${last.length>9?17:21}" font-weight="750" letter-spacing="1" fill="${ink}" ${last.length>12?'textLength="108" lengthAdjust="spacingAndGlyphs"':''}>${esc(last)}</text><text x="110" y="172" text-anchor="middle" font-size="118" font-weight="850" style="font-stretch:75%" fill="${ink}">${esc(p.number??'')}</text></svg><span><strong>${esc(p.name)}</strong><small>${esc(p.pos)} · ${esc(top.classYear||'')}</small><b>${statVal(top,k).toLocaleString()}</b><small>${esc(k.replace('Rush ','Rushing ').toLowerCase())}, ${statVal(top,k2)} ${u}</small>${won.length?`<em>${esc(won.join(', '))}</em>`:''}</span></button>`;
- }).filter(Boolean).slice(0,4);
- return `<section class="strip4"><h3>Your stars</h3>${cards.length?`<div class="jerseys4">${cards.join('')}</div>`:empty('Stars appear once season stats are entered.')}</section>`;
-}
-
-/* Six goals every season chases, lit as they are met. */
-function goals4(games,s){
- const done=games.filter(played),over=done.length>0&&done.length===games.length,wins=done.filter(g=>g.result==='W');
- const post=g=>g.stage==='Bowl game'||g.stage==='Playoff'||g.stage==='National championship'||!!g.bowl;
- const t=titles34(s),seeded=!!db.playoffs?.[String(s.year)]?.seeds?.includes(s.school);
- const best=wins.filter(g=>num(g.opponentRank)>0).sort((a,b)=>num(a.opponentRank)-num(b.opponentRank))[0],bowlWin=wins.find(post);
- const list=[
-  ['Win 10 games',wins.length>=10,`${wins.length} of 10`,Math.min(1,wins.length/10)],
-  ['Beat a ranked team',!!best,best?`#${num(best.opponentRank)} ${best.opponent}`:'None yet'],
-  ['Win the conference',t.conference,s.conference||''],
-  ['Make the playoff',seeded||games.some(g=>g.stage==='Playoff'),seeded?`Seed ${db.playoffs[String(s.year)].seeds.indexOf(s.school)+1}`:'12-team field'],
-  ['Win in the postseason',!!bowlWin,bowlWin?`Beat ${bowlWin.opponent}`:'Bowl or playoff'],
-  ['Win it all',t.national,'National championship']
- ];
- const met=list.filter(x=>x[1]).length;
- return `<section class="strip4"><div class="goalHead4"><h3>Season goals</h3><p>${met} of ${list.length} met</p></div><div class="goals4">${list.map(([name,ok,note,part])=>`<div class="goal4 ${ok?'met4':over?'miss4':''}"><svg viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2 45 10V27C45 40 34 48 24 52 14 48 3 40 3 27V10Z"/>${ok?'<path class="tick4" d="M14 27 21 34 35 19"/>':over?'<path class="tick4" d="M17 20 31 34M31 20 17 34"/>':''}</svg><strong>${name}</strong><small>${esc(ok?note:over?(part!=null?note:'Missed'):note)}</small></div>`).join('')}</div></section>`;
-}
-
-/* Wins piling up game by game, against your other seasons. */
-function pace4(games,s){
- const phone=innerWidth<700,W=phone?358:1080,H=phone?250:290,R=phone?88:150,B=26;
- const lines=db.seasons.map(x=>{let w=0;const g=byDate4(gamesFor(x.year)).filter(played);return {y:+x.year,school:x.school,pts:[0,...g.map(g=>w+=g.result==='W'?1:0)],rec:record(g)}}).filter(l=>l.pts.length>1);
- const me=lines.find(l=>l.y===currentSeason());
- if(!me)return '';
- const maxX=Math.max(...lines.map(l=>l.pts.length-1)),maxY=Math.max(...lines.flatMap(l=>l.pts));
- const X=i=>10+i/maxX*(W-R-10),Y=v=>H-B-v/maxY*(H-B-14);
- const tags=lines.map(l=>({l,y:Y(l.pts.at(-1))})).sort((a,b)=>a.y-b.y);
- for(let i=1;i<tags.length;i++)tags[i].y=Math.max(tags[i].y,tags[i-1].y+19);
- const spill=tags.at(-1).y-(H-B);if(spill>0)for(const t of tags)t.y-=spill;
- const path=l=>l.pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
- const others=lines.filter(l=>l!==me),n=me.pts.length-1,ahead=others.filter(l=>l.pts.length>n&&l.pts[n]>me.pts[n]).length,same=others.filter(l=>l.pts.length>n&&l.pts[n]===me.pts[n]).length;
- const title=!others.length?'Win pace':ahead===0?(same?`Tied for your best start through ${n} games`:`Your best pace yet through ${n} games`):`${ahead} of your other seasons had more wins through ${n} games`;
- return `<section class="strip4"><h3>${title}</h3><svg class="pace4" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wins by game for each season">${[0,5,10].filter(v=>v<=maxY).map(v=>`<path d="M10 ${Y(v)}H${W-R}" stroke="var(--line)"/>${v?`<text x="10" y="${Y(v)-6}" class="axis4">${v} wins</text>`:''}`).join('')}<text x="10" y="${H-6}" class="axis4">Game 1</text><text x="${W-R}" y="${H-6}" text-anchor="end" class="axis4">Game ${maxX}</text>${[...others,me].map(l=>`<path d="${path(l)}" class="${l===me?'now4':'was4'}"/>`).join('')}<circle cx="${X(n)}" cy="${Y(me.pts[n])}" r="6" class="dot4"/>${tags.map(({l,y})=>`<text x="${W-R+12}" y="${y+5}" class="${l===me?'nowTag4':'tag4'}" onclick="jumpSeason3(${l.y})">${l.y}  ${l.rec}</text>`).join('')}</svg></section>`;
-}
-
 const margin4=g=>num(g.ptsFor)-num(g.ptsAgainst);
 /* Black teams use their second color, so they still stand out on the dark page. */
 function tileColor4(team){
@@ -124,36 +70,14 @@ function tileColor4(team){
  return light(main)>=22?main:light(trim)<235?trim:'#4a4f57';
 }
 
-function strip4(s,root){
- const games=byDate4(gamesFor());
- if(!games.length)return '';
- return {front:front4,jerseys:jerseys4,goals:goals4,pace:pace4}[stripPick4]?.(games,s,root)||'';
-}
-
-/* A real star for each school. Schools without one show their logo instead. */
+/* Cut-out action shots for the season header. Schools without one show their logo. */
 const stars4={
- 'North Carolina':{name:'Drake Maye',file:'players/north-carolina'},
- 'Charlotte':{name:'Alex Highsmith',file:'players/charlotte'}
+ 'North Carolina':{name:'Drake Maye',file:'players/north-carolina-pass.png'},
+ 'Charlotte':{name:'Alex Highsmith',file:'players/charlotte.png'}
 };
-const starFiles4={};
-const starSrc4=(star,kind)=>starFiles4[star.file+kind]||star.file+kind+'.png';
 function star4(team){
  const star=stars4[team];
- if(!star)return '';
- const img=(kind,cls)=>`<img class="${cls}" src="${starSrc4(star,kind)}" alt="" onerror="this.closest('.star4')?.remove()">`;
- const art={night:img('','face4'),poster:img('-gray','face4')+`<i class="tint4" style="--cut:url('${starSrc4(star,'')}')"></i>`,sticker:img('','face4'),comic:`<i class="echo4" style="--cut:url('${starSrc4(star,'')}')"></i><i class="echo4 two4" style="--cut:url('${starSrc4(star,'')}')"></i><i class="paper4" style="--cut:url('${starSrc4(star,'')}')"></i>`+img('-dots','face4')}[bannerPick4];
- return `<div class="star4" role="img" aria-label="${esc(star.name)}">${art}</div>`;
-}
-
-/* Scene behind the player. */
-function banner4(){
- if(bannerPick4==='night'){
-  let crowd='';
-  for(let r=0;r<9;r++)for(let i=0;i<100;i++){const k=(i*37+r*61)%17;if(k<11)crowd+=`<circle cx="${i*12+(r%2)*6}" cy="${212+r*13+Math.pow((i-50)/50,2)*-46}" r="${2.6+r*.2}" fill="${k<4?'var(--trim)':k<8?'var(--school)':'#fff'}" opacity="${(.22+k*.035).toFixed(2)}"/>`}
-  const tower=x=>`<g class="tower4"><path d="M${x-3} 80h6V250h-6z" fill="#0008"/><rect x="${x-44}" y="42" width="88" height="42" rx="3" fill="#0009"/>${[0,1,2,3,4].map(i=>[0,1].map(j=>`<circle cx="${x-34+i*17}" cy="${54+j*18}" r="6" fill="#fff"/>`).join('')).join('')}<circle cx="${x}" cy="62" r="230" fill="url(#glow4)"/></g>`;
-  return `<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="glow4"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${tower(630)}${tower(1130)}<path d="M0 165Q600 250 1200 165V400H0z" fill="#0005"/>${crowd}<path d="M0 330H1200V400H0z" fill="var(--school)"/><path d="M0 330H1200V400H0z" fill="#0008"/><path d="M0 330H1200v5H0z" fill="#fff" opacity=".8"/>${Array.from({length:25},(_,i)=>`<path d="M${600+(i-12)*52} 335L${600+(i-12)*84} 400" stroke="#fff" stroke-width="2.5" opacity=".4"/>`).join('')}</svg>`;
- }
- return '';
+ return star?`<div class="star4 ${star.shape||''}"><img src="${star.src||star.file}" alt="${esc(star.name)}" onerror="this.parentNode.remove()"></div>`:'';
 }
 
 function leaders4(){
@@ -201,7 +125,7 @@ function dashboard4(root){
  const summary=root.querySelector('.season-record-summary');
  const home=document.createElement('div');
  home.className='home4';
- home.innerHTML=strip4(s,root)+'<div class="split4">'+(stripPick4==='jerseys'?'':leaders4())+table4(s)+'</div>';
+ home.innerHTML=front4(byDate4(gamesFor()),s,root)+'<div class="split4">'+leaders4()+table4(s)+'</div>';
  home.querySelector('.split4').before(summary);
  bar.after(home);
  const label=b=>/Standings$/.test(b.textContent)?'Standings':b.textContent.trim();
@@ -277,10 +201,8 @@ function polish4(){
  }
  for(const el of root.querySelectorAll('.hero4,:scope > .page-head')){
   const css=getComputedStyle(el),hex=css.getPropertyValue('--school').trim();
-  if(el.classList.contains('hero4'))root.style.setProperty('--goalInk',contrast(hex)==='#ffffff'?'#fff':'#0b0d10');
-  el.style.setProperty('--onSchool',contrast(hex)==='#ffffff'||bannerPick4==='night'?'#fff':'#0b0d10');
-  el.dataset.art=bannerPick4;
-  if(!el.querySelector('.art4'))el.insertAdjacentHTML('afterbegin','<div class="art4" aria-hidden="true">'+banner4()+'</div>');
+  el.style.setProperty('--onSchool',contrast(hex)==='#ffffff'?'#fff':'#0b0d10');
+  if(!el.querySelector('.art4'))el.insertAdjacentHTML('afterbegin','<div class="art4" aria-hidden="true"></div>');
   if(!el.querySelector('.ghost4,.star4')){
    const team=onTeam?team3:seasonObj().school,star=el.classList.contains('hero4')?star4(team):'';
    const mark=document.createElement('div');
