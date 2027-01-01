@@ -100,46 +100,85 @@ td button.ghost[data-team]{border:0;padding:0}
 .dashboard-nav303 button:hover{color:var(--text)}
 .dashboard-nav303 button[aria-current=true]{color:var(--text);border-bottom-color:var(--accent)}
 
-/* Season games: team tiles, the drive, games to remember */
-.strip4{margin-bottom:34px}
-.strip4 h3,.panel h3{font-size:24px;margin:0}
-.strip4 h3{margin-bottom:14px}
-.tiles4{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
-.tile4{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 9px;align-items:center;text-align:left;padding:10px 11px 9px;border-radius:8px;background:var(--panel);color:var(--text)}
-.tile4:hover{filter:brightness(1.12)}
-.tile4 small{grid-column:1/-1;font-size:13px;font-weight:500;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile4 .team-mark{width:36px;height:36px}
-.tile4>span:not(.team-mark){font-stretch:80%;font-weight:700;font-size:15px;line-height:1.1}
-.tile4 b{grid-column:1/-1;font-size:25px;font-stretch:70%;font-weight:850;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
-.tile4.L,.tile4.todo{color:var(--muted)}
-.tile4.todo{background:none;box-shadow:inset 0 0 0 1px var(--line)}
-.driveWrap4{overflow-x:auto;scrollbar-width:none}
-.drive4{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;height:264px;min-width:900px;border-radius:8px;overflow:hidden;border:3px solid #fff}
-.zone4{writing-mode:vertical-rl;rotate:180deg;display:grid;place-items:center;background:var(--school);color:var(--onSchool,#fff);font-size:24px;font-weight:850;font-stretch:75%;border-inline:0;letter-spacing:.02em}
-.field4{position:relative;border-inline:3px solid #fff;background:repeating-linear-gradient(90deg,#ffffff70 0 2px,transparent 2px 10%),repeating-linear-gradient(90deg,#2c6b3f 0 10%,#275f38 10% 20%)}
-.field4 svg{position:absolute;inset:0;width:100%;height:100%}
-.spot4{position:absolute;translate:-50% -20px;display:grid;justify-items:center;gap:5px;background:none!important;padding:0}
-.spot4 .team-mark{width:40px;height:40px;border-radius:50%;padding:6px;box-shadow:0 0 0 3px #fff}
-.spot4.L .team-mark{box-shadow:0 0 0 3px #17191c}
-.spot4.todo .team-mark{box-shadow:none;opacity:.7}
-.spot4 b{font-size:13px;font-stretch:80%;background:#12301cd9;color:#fff;border-radius:4px;padding:1px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.moments4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.moments4>button{background:var(--panel);border-radius:8px;padding:16px;text-align:left;display:grid;gap:10px}
-.moments4>button:hover{background:var(--panel2)}
-.moments4 strong{font-size:20px;font-stretch:75%;font-weight:800;line-height:1.1}
-.moments4 small{color:var(--muted);font-size:13px;font-weight:500}
+/* Under the tabs: front page, jerseys, goals, win pace */
+.strip4,.front4{margin-bottom:38px}
+.strip4 h3,.panel h3,.news4 h3{font-size:24px;margin:0}
+.strip4>h3{margin-bottom:14px}
+.front4{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px}
+.story4,.news4 button{background:none!important;padding:0;text-align:left;border-radius:0}
+.story4{display:grid;gap:12px;align-content:start;font-weight:400}
+.story4>strong{font-size:clamp(28px,3.5vw,46px);font-stretch:72%;font-weight:850;line-height:1;text-wrap:balance}
+.story4>span:last-child{color:#cfd2d6;font-size:16px}
+.story4:hover>strong,.news4 button:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.versus4{display:grid;grid-template-columns:auto 1fr 1fr auto;align-items:center;height:clamp(130px,15vw,190px);border-radius:8px;padding:0 clamp(14px,2.4vw,34px);background:linear-gradient(104deg,var(--school) 49.8%,#0d0e10 49.9% 50.5%,var(--foe) 50.6%)}
+.versus4 .team-mark{width:clamp(60px,8vw,104px);height:clamp(60px,8vw,104px);border-radius:10px;padding:8px}
+.versus4 b{text-align:center;font-size:clamp(50px,7.4vw,104px);font-stretch:66%;font-weight:900;line-height:1;color:#fff;text-shadow:0 2px 14px #0007;opacity:.72}
+.versus4 b.won4{opacity:1}
+.news4{display:flex;flex-direction:column}
+.news4 button{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line);flex:1;align-content:center}
+.news4 h3+button{border-top:0}
+.news4 small{color:var(--accent);font-size:13px;font-weight:600}
+.news4 strong{font-size:18px;font-stretch:88%;line-height:1.2}
+.jerseys4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.jersey4{background:var(--panel);border-radius:8px;padding:16px 16px 18px;text-align:left;display:grid;align-content:start}
+.jersey4 svg{width:100%;max-height:210px;margin-bottom:-4px;mask:linear-gradient(#000 84%,transparent)}
+.jersey4>span{display:grid;position:relative}
+.jersey4 strong{font-size:21px;font-stretch:78%;font-weight:800;line-height:1.1}
+.jersey4 small{color:var(--muted);font-size:13px;font-weight:500}
+.jersey4 b{font-size:46px;font-stretch:66%;font-weight:850;line-height:1;margin-top:10px}
+.jersey4 em{font-style:normal;color:var(--gold);font-size:13.5px;font-weight:600;margin-top:8px}
+.goalHead4{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.goalHead4 p{margin:0;color:var(--muted)}
+.goals4{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.goal4{display:grid;justify-items:center;text-align:center;align-content:start;padding:20px 8px 18px;border-radius:8px;background:var(--panel)}
+.goal4 svg{width:66px;margin-bottom:12px;fill:none;stroke:#ffffff40;stroke-width:2.5}
+.goal4 strong{font-size:17px;font-stretch:80%;line-height:1.15}
+.goal4 small{font-size:13px;color:var(--muted);margin-top:3px}
+.goal4 .tick4{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.goal4.met4{background:var(--school);color:var(--goalInk)}
+.goal4.met4 small{color:inherit}
+.goal4.met4 svg path:first-child{fill:var(--goalInk);stroke:none}
+.goal4.met4 .tick4{stroke:var(--school)}
+.goal4.miss4 strong{color:var(--muted)}
+.pace4{width:100%;display:block;overflow:visible}
+.pace4 path{fill:none}
+.pace4 .was4{stroke:#8d939c;stroke-width:2;opacity:.55}
+.pace4 .now4{stroke:var(--accent);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.pace4 .dot4{fill:var(--accent)}
+.pace4 text{fill:var(--muted);font-size:14px;white-space:pre;font-variant-numeric:tabular-nums}
+.pace4 .axis4{font-size:13px}
+.pace4 .tag4,.pace4 .nowTag4{cursor:pointer}
+.pace4 .tag4:hover{fill:var(--text)}
+.pace4 .nowTag4{fill:var(--accent);font-weight:800;font-size:16px}
 
-/* Banner artwork */
-.art4{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;padding:0!important}
+/* Header styles with a real player */
+.art4{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none;padding:0!important}
 .art4 svg{position:absolute;inset:0;width:100%;height:100%}
-[data-art=stripes] .art4{background:linear-gradient(112deg,transparent 57%,#0000001f 57% 63%,transparent 63% 65%,var(--trim) 65% 69%,transparent 69% 71%,#0000002e 71%)}
-[data-art=stripes] .art4:after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#0000 0,#0000 38%,#0002 40%) 0 0/9px 9px;mask:linear-gradient(112deg,transparent 71%,#000 71%)}
-[data-art=stadium]{background:linear-gradient(color-mix(in oklab,var(--school) 22%,#04060a),color-mix(in oklab,var(--school) 62%,#04060a))!important}
-[data-art=stadium] .ghost4{display:none}
-.hero4[data-art=stadium] button,.hero4[data-art=stadium] select,.page-head[data-art=stadium] button,.page-head[data-art=stadium] select{color:#0b0d10!important}
-/* Quieter behind the school name and record */
-[data-art=field] .art4,[data-art=stadium] .art4{mask:linear-gradient(90deg,#0006,#0007 38%,#000 66%)}
-[data-art=field] .ghost4 .team-mark{opacity:.2}
+.ghost4{z-index:-2}
+.heroTop4 small{display:block;font-size:13px;font-weight:500;opacity:.85}
+.star4{position:absolute;z-index:-1;pointer-events:none;bottom:0;left:36%;height:94%;aspect-ratio:1.05}
+.star4>*{position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;width:auto;max-width:none}
+.star4 i{width:160%;background:var(--paint);mask:var(--cut) bottom/contain no-repeat}
+.slim4 .star4{left:46%;height:150%;bottom:auto;top:8px}
+.hasStar4 .ghost4{display:none}
+
+[data-art=night]{background:linear-gradient(color-mix(in oklab,var(--school) 26%,#04060a),color-mix(in oklab,var(--school) 66%,#04060a))!important}
+[data-art=night] .art4{mask:linear-gradient(90deg,#0006,#0007 30%,#000 60%)}
+[data-art=night] .face4{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--school),#fff 45%)) contrast(1.06)}
+.hero4[data-art=night] button,.hero4[data-art=night] select,.page-head[data-art=night] button,.page-head[data-art=night] select{color:#0b0d10!important}
+
+[data-art=poster] .art4{background:radial-gradient(circle at 54% 46%,#fff6 0,#fff0 34%),repeating-conic-gradient(from 0deg at 54% 62%,#0000 0 6deg,#00000017 6deg 12deg)}
+[data-art=poster] .star4{isolation:isolate}
+[data-art=poster] .tint4{--paint:var(--school);mix-blend-mode:color;opacity:.9}
+
+[data-art=sticker] .art4{background:linear-gradient(100deg,transparent 43%,var(--trim) 43% 63%,transparent 63%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
+.page-head[data-art=sticker] .art4{background:repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
+[data-art=sticker] .face4{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff) drop-shadow(9px 7px 0 #0006)}
+
+[data-art=comic] .art4{background:radial-gradient(circle,#0003 32%,#0000 35%) 0 0/16px 16px;mask:linear-gradient(90deg,transparent 22%,#000)}
+[data-art=comic] .paper4{--paint:color-mix(in srgb,var(--school) 30%,#fff)}
+[data-art=comic] .echo4{--paint:var(--trim);margin-left:15%}
+[data-art=comic] .two4{--paint:color-mix(in srgb,var(--school) 55%,#000);margin-left:-15%}
 
 /* Numbers */
 .season-record-summary{background:none;border:0;border-radius:0;padding:0;margin:0 0 34px}
@@ -281,11 +320,16 @@ td:last-child:has(.small){text-align:right;padding-right:0}
  .ghost4{right:-90px;top:42%}
  .page-head .ghost4 .team-mark,.slim4 .ghost4 .team-mark{width:240px;height:240px}
  .tower4{display:none}
- .tiles4{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .tile4{padding:8px 9px;grid-template-columns:1fr;gap:5px}
- .tile4 small{margin:0}
- .tile4 b{margin-top:2px;font-size:21px}
- .driveWrap4{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
+ .front4{grid-template-columns:minmax(0,1fr);gap:26px}
+ .goals4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jerseys4{grid-auto-flow:column;grid-auto-columns:72vw;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding:var(--gut);scrollbar-width:none}
+ .jersey4{scroll-snap-align:start}
+ .heroName4{position:relative}
+ .star4{left:auto;right:-72px;bottom:-18px;height:186px}
+ [data-art=sticker] .art4{background:linear-gradient(100deg,transparent 74%,var(--trim) 74%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
+ .hero4:not(.slim4) .heroMain4{min-height:0}
+ .slim4 .star4{left:auto;right:-40px;height:150px;top:auto;bottom:-46px}
+ .slim4 .heroName4{position:static}
  .content>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  [data-page=career] .content>.stats .stat:first-child{grid-column:1/-1;grid-row:auto}
  [data-page=career] .content>.stats .stat:first-child .num{font-size:33vw}
