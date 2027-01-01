@@ -70,14 +70,10 @@ function tileColor4(team){
  return light(main)>=22?main:light(trim)<235?trim:'#4a4f57';
 }
 
-/* Cut-out action shots for the season header. Schools without one show their logo. */
-const stars4={
- 'North Carolina':{name:'Drake Maye',file:'players/north-carolina-pass.png'},
- 'Charlotte':{name:'Alex Highsmith',file:'players/charlotte.png'}
-};
+/* Cut-out action shots, listed in players.js. Schools without one show their logo. */
 function star4(team){
  const star=stars4[team];
- return star?`<div class="star4 ${star.shape||''}"><img src="${star.src||star.file}" alt="${esc(star.name)}" onerror="this.parentNode.remove()"></div>`:'';
+ return star?`<div class="star4 ${star[2]||''}"><img src="players/${star[0]}.webp" alt="${esc(star[1]||team+' player')}" onerror="const h=this.closest('.hasStar4');h?.classList.remove('hasStar4');h?.querySelector('.starName4')?.remove();this.parentNode.remove()"></div>`:'';
 }
 
 function leaders4(){
@@ -203,17 +199,20 @@ function polish4(){
   const css=getComputedStyle(el),hex=css.getPropertyValue('--school').trim();
   el.style.setProperty('--onSchool',contrast(hex)==='#ffffff'?'#fff':'#0b0d10');
   if(!el.querySelector('.art4'))el.insertAdjacentHTML('afterbegin','<div class="art4" aria-hidden="true"></div>');
-  if(!el.querySelector('.ghost4,.star4')){
-   const team=onTeam?team3:seasonObj().school,star=el.classList.contains('hero4')?star4(team):'';
+  if(!el.querySelector('.ghost4')){
+   const hero=el.classList.contains('hero4'),team=onTeam?team3:seasonObj().school,star=hero||onTeam?star4(team):'';
    const mark=document.createElement('div');
    mark.className='ghost4';mark.setAttribute('aria-hidden','true');
    mark.innerHTML=logoMark(team);
    if(mark.querySelector('img'))el.prepend(mark);
    if(star){
     el.classList.add('hasStar4');
-    el.querySelector('.heroName4').insertAdjacentHTML('beforeend',star);
-    el.querySelector('.heroTop4 p').insertAdjacentHTML('beforeend',`<small>Pictured: ${esc(stars4[team].name)}</small>`);
+    el.style.setProperty('--word4',Math.max(...team.split(/[\s-]/).map(w=>w.length)));
+    const name=stars4[team][1],title=el.querySelector('h2');
+    (el.querySelector('.heroName4')||el).insertAdjacentHTML('beforeend',star);
+    if(name)(el.querySelector('.heroTop4 p')||title.parentNode).insertAdjacentHTML('beforeend',`<small class="starName4">Pictured: ${esc(name)}</small>`);
    }
+   if(hero&&mark.querySelector('img'))el.querySelector('.heroRecord4').insertAdjacentHTML('afterend',`<div class="decal4">${logoMark(team)}</div>`);
   }
  }
  for(const el of root.querySelectorAll('.stat .label,.recap34 small,.highlights34 small,.cup33 small'))

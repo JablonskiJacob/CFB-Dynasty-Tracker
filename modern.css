@@ -123,12 +123,23 @@ td button.ghost[data-team]{border:0;padding:0}
 .hasStar4 .art4{background:linear-gradient(100deg,transparent 45%,var(--trim) 45% 70%,transparent 70%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
 .ghost4{z-index:-2}
 .hasStar4 .ghost4{display:none}
-.heroTop4 small{display:block;font-size:13px;font-weight:500;opacity:.85}
-.star4{position:absolute;z-index:-1;pointer-events:none;left:58.5%;translate:-50% 0;top:10px;height:118%}
-.star4 img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(9px 7px 0 #0006)}
-.star4.full4{height:calc(100% - 22px)}
-.slim4 .star4{height:220%;left:61%}
-.slim4 .star4.full4{height:180%}
+.starName4{display:block;font-size:13px;font-weight:500;opacity:.85}
+.star4{position:absolute;z-index:-1;pointer-events:none;left:58.5%;translate:-50% 0;top:10px;bottom:0;width:36%}
+.star4 img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(9px 7px 0 #0006)}
+.star4.cut4{bottom:-14%}
+.star4.full4{bottom:14px}
+.slim4 .star4{width:22%;left:61%;height:200%;bottom:auto}
+.slim4 .star4 img{object-position:50% 0}
+.content>.page-head.hasStar4{min-height:250px;align-items:flex-start}
+.page-head.hasStar4 h2 .team-mark{width:clamp(64px,8vw,112px);height:clamp(64px,8vw,112px)}
+.page-head.hasStar4 h2>.logo-line>span:last-child{max-width:6.3em;text-wrap:balance}
+/* The logo as a sticker, outlined like the player */
+.decal4 .team-mark,.page-head.hasStar4 h2 .team-mark{background:none;padding:0;border-radius:0;overflow:visible;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(5px 4px 0 #0005)}
+.decal4 .team-mark{width:clamp(84px,8.6vw,132px);height:clamp(84px,8.6vw,132px)}
+.decal4{display:inline-block;vertical-align:bottom;margin:0 0 6px 26px;rotate:-5deg}
+.hero4:not(.slim4) .heroRecord4{display:inline-block}
+.slim4 .decal4{align-self:center;margin:0 0 0 4px}
+.slim4 .decal4 .team-mark{width:64px;height:64px}
 
 /* Numbers */
 .season-record-summary{background:none;border:0;border-radius:0;padding:0;margin:0 0 34px}
@@ -273,15 +284,25 @@ td:last-child:has(.small){text-align:right;padding-right:0}
  .heroName4{position:relative}
  .hasStar4 .heroTop4 p{max-width:62%}
  .hasStar4:not(.slim4) .heroName4{min-height:276px;display:flex;flex-direction:column;justify-content:space-between}
- .hasStar4:not(.slim4) .heroName4 h2{max-width:64%;font-size:11.4vw}
+ .hasStar4:not(.slim4) .heroName4 h2{max-width:64%;font-size:min(11.4vw,calc(108vw/var(--word4,8)))}
  .hasStar4:not(.slim4) .heroRecord4{font-size:26vw}
  .hasStar4 .art4{background:linear-gradient(100deg,transparent 61%,var(--trim) 61%),repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
- .star4,.star4.full4{left:auto;right:-34px;top:auto;translate:none;bottom:-18px;height:236px}
- .star4.full4{right:-14px}
+ .star4,.star4.full4,.star4.cut4{left:auto;right:-18px;top:auto;translate:none;bottom:-18px;height:236px;width:58%}
+ .star4 img{object-position:100% 100%}
+ .star4.cut4{right:-20px}
  .slim4 .star4{display:none}
  .slim4.hasStar4 .art4{background:repeating-linear-gradient(100deg,#0000 0 26px,#00000012 26px 52px)}
  .slim4.hasStar4 .heroTop4 p{max-width:none}
- .slim4 .heroTop4 small{display:none}
+ .slim4 .starName4{display:none}
+ .hero4:not(.slim4) .decal4{position:absolute;right:0;top:-34px;margin:0}
+ .hero4:not(.slim4) .decal4 .team-mark{width:84px;height:84px}
+ .slim4 .decal4 .team-mark{width:44px;height:44px}
+ .content>.page-head.hasStar4{min-height:290px;display:block}
+ .page-head.hasStar4 .logo-line{align-items:flex-start;flex-direction:column}
+ .page-head.hasStar4 h2{font-size:min(9.4vw,40px,calc(76vw/var(--word4,8)))}
+ .page-head.hasStar4 h2>.logo-line>span:last-child,.page-head.hasStar4 p,.page-head.hasStar4 .starName4{max-width:42vw;overflow-wrap:break-word}
+ .content>.page-head.hasStar4 .actions{margin-top:14px}
+ .page-head .star4,.page-head .star4.full4,.page-head .star4.cut4{right:0;bottom:0;width:53%}
  .slim4 .heroName4{position:static}
  .content>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  [data-page=career] .content>.stats .stat:first-child{grid-column:1/-1;grid-row:auto}

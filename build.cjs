@@ -2,7 +2,7 @@ const fs=require('node:fs');
 const id=process.env.D1_DATABASE_ID?.trim();
 if(id&&!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id||''))throw Error('Invalid D1_DATABASE_ID. Copy the UUID from D1.');
 fs.mkdirSync('dist',{recursive:true});
-for(const file of ['index.html','insights.js','insights.css','modern.js','modern.css','fonts','saves.js','cloud.js','logos']){
+for(const file of ['index.html','insights.js','insights.css','players.js','players','modern.js','modern.css','fonts','saves.js','cloud.js','logos']){
  fs.cpSync(file,'dist/'+file,{recursive:true});
 }
 if(!id){
